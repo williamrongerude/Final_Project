@@ -3,9 +3,10 @@ import numpy as np
 import joblib
 from xgboost import XGBClassifier
 
-X_train = np.loadtxt(sys.argv[1], ndmin=2)
-y_train = np.loadtxt(sys.argv[2], dtype=int)
-feature_names = open(sys.argv[3]).read().splitlines()
+folder = "task05/task05_nooksack_flood/"
+X_train = np.loadtxt(folder + sys.argv[1], ndmin=2)
+y_train = np.loadtxt(folder + sys.argv[2], dtype=int)
+feature_names = open(folder + sys.argv[3]).read().splitlines()
 
 constraints = ["qmax_cfs_lag0"] + [f"prcp_mm_lag{i}" for i in range (7)]
 
